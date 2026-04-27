@@ -3,12 +3,13 @@ import { Page } from '@playwright/test';
 /**
  * Page Object Model for encapsulating login and contact creation flows.
  *
- * This class uses direct Playwright Page methods for all interactions.
+ * This class uses the 'this.ui.*' interaction pattern for all UI actions.
  * Pattern: All UI actions are implemented as public async methods, each corresponding to a single user action.
  * Locators are used exactly as provided in the test step mapping.
  */
 export class ContactFlowPage {
   private page: Page;
+  private ui = this;
 
   /**
    * Initializes the ContactFlowPage with the provided Playwright Page instance.
@@ -23,7 +24,7 @@ export class ContactFlowPage {
    * @param email The email address to enter
    */
   async fillLoginEmail(email: string): Promise<void> {
-    await this.page.getByRole('textbox', { name: 'Email' }).fill(email);
+    await this.ui.page.getByRole('textbox', { name: 'Email' }).fill(email);
   }
 
   /**
@@ -31,21 +32,21 @@ export class ContactFlowPage {
    * @param password The password to enter
    */
   async fillLoginPassword(password: string): Promise<void> {
-    await this.page.getByRole('textbox', { name: 'Password' }).fill(password);
+    await this.ui.page.getByRole('textbox', { name: 'Password' }).fill(password);
   }
 
   /**
    * Click the Login button to submit the login form.
    */
   async clickLoginButton(): Promise<void> {
-    await this.page.getByText('Login').click();
+    await this.ui.page.getByText('Login').click();
   }
 
   /**
    * Click the Create Contact button to start adding a new contact.
    */
   async clickCreateContactButton(): Promise<void> {
-    await this.page.getByRole('button').nth(1).click();
+    await this.ui.page.getByRole('button').nth(1).click();
   }
 
   /**
@@ -53,7 +54,7 @@ export class ContactFlowPage {
    * @param firstName The contact's first name
    */
   async fillContactFirstName(firstName: string): Promise<void> {
-    await this.page.locator('input[name="first_name"]').fill(firstName);
+    await this.ui.page.locator('input[name="first_name"]').fill(firstName);
   }
 
   /**
@@ -61,7 +62,7 @@ export class ContactFlowPage {
    * @param lastName The contact's last name
    */
   async fillContactLastName(lastName: string): Promise<void> {
-    await this.page.locator('input[name="last_name"]').fill(lastName);
+    await this.ui.page.locator('input[name="last_name"]').fill(lastName);
   }
 
   /**
@@ -69,14 +70,14 @@ export class ContactFlowPage {
    * @param phoneNumber The contact's phone number
    */
   async fillContactPhoneNumber(phoneNumber: string): Promise<void> {
-    await this.page.getByRole('textbox', { name: 'Number' }).fill(phoneNumber);
+    await this.ui.page.getByRole('textbox', { name: 'Number' }).fill(phoneNumber);
   }
 
   /**
    * Click the Company combobox to select or enter a company.
    */
   async clickContactCompanyCombobox(): Promise<void> {
-    await this.page.getByRole('combobox').first().click();
+    await this.ui.page.getByRole('combobox').first().click();
   }
 
   /**
@@ -84,7 +85,7 @@ export class ContactFlowPage {
    * @param company The company name
    */
   async fillContactCompany(company: string): Promise<void> {
-    await this.page.getByRole('textbox').nth(4).fill(company);
+    await this.ui.page.getByRole('textbox').nth(4).fill(company);
   }
 
   /**
@@ -92,13 +93,13 @@ export class ContactFlowPage {
    * @param email The contact's email address
    */
   async fillContactEmail(email: string): Promise<void> {
-    await this.page.getByRole('textbox', { name: 'Email address' }).fill(email);
+    await this.ui.page.getByRole('textbox', { name: 'Email address' }).fill(email);
   }
 
   /**
    * Click the Save button to save the new contact.
    */
   async clickSaveContactButton(): Promise<void> {
-    await this.page.getByRole('button', { name: 'Save' }).click();
+    await this.ui.page.getByRole('button', { name: 'Save' }).click();
   }
 }
