@@ -71,6 +71,35 @@ test('Login and create a new contact', async ({ page }) => {
   // Optionally, add assertions here to verify contact creation
 });
 
+test.describe('Login and Create Contact with Valid Data', () => {
+  test('should login and create a contact with all valid fields', async ({ page }) => {
+    const ui = new ContactFlowPage(page);
+    const validContactData = {
+      userName: 'ramakrishnatest@yopmail.com',
+      password: 'Ramakrishna#456',
+      firstName: 'John',
+      lastName: 'Doe',
+      phoneNumber: '1234567890',
+      company: 'ABC Corp',
+      email: 'validemail.com',
+      category: 'Lead',
+      status: 'Active',
+      description: 'Test contact',
+      street: '123 Main St',
+      city: 'Metropolis',
+      state: 'NY',
+      postCode: '10001',
+      number: '42',
+      home: '555-0001',
+      work: '555-0002',
+      mobile: '555-0003'
+    };
+    await ui.login(validContactData.userName, validContactData.password);
+    await ui.createContact(validContactData);
+    // Optionally, add assertions here to verify contact creation
+  });
+});
+
 describe('Contact Creation - Valid Data (Login + Create Contact + All Valid Fields)', () => {
   it('should create a contact with all valid fields after login', async ({ page }) => {
     const contactFlow = new ContactFlowPage(page);
